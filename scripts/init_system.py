@@ -19,7 +19,7 @@ from src.utils.video_processor import test_video_processor
 
 def main():
     """Initialize the YouTube Shorts automation system."""
-    print("🎬 YouTube Shorts Automation Platform - System Initialization")
+    print("YouTube Shorts Automation Platform - System Initialization")
     print("=" * 60)
     
     # Step 1: Create directories
@@ -45,7 +45,7 @@ def main():
         create_tables()
         print("   ✓ Database tables created successfully")
     except Exception as e:
-        print(f"   ❌ Database initialization failed: {e}")
+        print(f"   FAIL Database initialization failed: {e}")
         return False
     
     # Step 3: Test database connection
@@ -56,7 +56,7 @@ def main():
         db.close()
         print("   ✓ Database connection successful")
     except Exception as e:
-        print(f"   ❌ Database connection failed: {e}")
+        print(f"   FAIL Database connection failed: {e}")
         return False
     
     # Step 4: Test video processor
@@ -65,10 +65,10 @@ def main():
         if test_video_processor():
             print("   ✓ Video processor initialized successfully")
         else:
-            print("   ❌ Video processor test failed")
+            print("   FAIL Video processor test failed")
             return False
     except Exception as e:
-        print(f"   ❌ Video processor error: {e}")
+        print(f"   FAIL Video processor error: {e}")
         return False
     
     # Step 5: Create sample movie catalog
@@ -77,7 +77,7 @@ def main():
         catalog_file = create_sample_movie_catalog()
         print(f"   ✓ Sample catalog created: {catalog_file}")
     except Exception as e:
-        print(f"   ❌ Catalog creation failed: {e}")
+        print(f"   FAIL Catalog creation failed: {e}")
         return False
     
     # Step 6: Create configuration files
@@ -85,14 +85,14 @@ def main():
     create_config_files()
     
     # Step 7: Display system status
-    print("\n📊 System Status:")
+    print("\nSystem Status:")
     display_system_status()
     
     # Step 8: Display next steps
-    print("\n🚀 Next Steps:")
+    print("\nNext Steps:")
     print_next_steps()
     
-    print("\n✅ System initialization completed successfully!")
+    print("\nSystem initialization completed successfully!")
     return True
 
 
@@ -109,7 +109,7 @@ def create_config_files():
             f.write(env_content)
         print(f"   ✓ Created .env file from template")
     else:
-        print(f"   ⚠️ .env file already exists")
+        print(f"   WARN .env file already exists")
     
     # Create YouTube credentials template
     youtube_creds_file = "config/youtube_credentials.json"
@@ -130,7 +130,7 @@ def create_config_files():
             json.dump(youtube_template, f, indent=2)
         print(f"   ✓ Created YouTube credentials template: {youtube_creds_file}")
     else:
-        print(f"   ⚠️ YouTube credentials file already exists")
+        print(f"   WARN YouTube credentials file already exists")
     
     # Create sample music directory structure
     music_dirs = [
@@ -175,7 +175,7 @@ def display_system_status():
     # Check directories
     print("   📁 Directories:")
     for directory in [settings.MOVIES_DIR, settings.CLIPS_DIR, settings.TEMP_DIR]:
-        status = "✓" if os.path.exists(directory) else "❌"
+        status = "OK" if os.path.exists(directory) else "FAIL"
         print(f"      {status} {directory}")
     
     # Check database
@@ -191,15 +191,15 @@ def display_system_status():
         print(f"      ✓ Clips: {clip_count}")
         print(f"      ✓ Jobs: {job_count}")
     except Exception as e:
-        print(f"      ❌ Database error: {e}")
+        print(f"      FAIL Database error: {e}")
     
     # Check configuration
     print("   ⚙️ Configuration:")
     env_exists = os.path.exists(".env")
     youtube_creds_exists = os.path.exists("config/youtube_credentials.json")
     
-    print(f"      {'✓' if env_exists else '❌'} .env file")
-    print(f"      {'✓' if youtube_creds_exists else '❌'} YouTube credentials")
+    print(f"      {'OK' if env_exists else 'FAIL'} .env file")
+    print(f"      {'OK' if youtube_creds_exists else 'FAIL'} YouTube credentials")
 
 
 def print_next_steps():

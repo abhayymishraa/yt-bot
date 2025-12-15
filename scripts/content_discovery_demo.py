@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 async def main():
     """Demo the enhanced content discovery and safety features."""
-    print("🎬 Content Discovery & Safety Demo")
+    print("Content Discovery & Safety Demo")
     print("=" * 60)
     
     try:
@@ -27,10 +27,10 @@ async def main():
         content_discovery = ContentDiscoveryService()
         db = SessionLocal()
         
-        print(f"✅ Services initialized successfully!")
+        print(f"Services initialized successfully!")
         
         # Demo 1: Famous Scenes Database
-        print("\n🌟 Demo 1: Famous Scenes Database")
+        print("\nDemo 1: Famous Scenes Database")
         print("-" * 50)
         
         famous_db = content_discovery.famous_scenes_db
@@ -44,7 +44,7 @@ async def main():
             print(f"   Iconic Scenes: {len(movie_data.get('iconic_scenes', []))}")
             
             if movie_data.get('content_warnings'):
-                print(f"   ⚠️  Content Warnings: {movie_data['content_warnings']}")
+                print(f"   Content Warnings: {movie_data['content_warnings']}")
             
             # Show sample quotes
             quotes = movie_data.get('famous_quotes', [])[:2]
@@ -52,7 +52,7 @@ async def main():
                 print(f"   💬 \"{quote}\"")
         
         # Demo 2: Safety Analysis
-        print("\n🛡️ Demo 2: Content Safety Analysis")
+        print("\nDemo 2: Content Safety Analysis")
         print("-" * 50)
         
         # Test different content types
@@ -106,26 +106,26 @@ async def main():
                     # Analyze safety
                     safety_analysis = await content_discovery._analyze_content_safety(mock_clip)
                     
-                    print(f"   🏷️  Age Rating: {safety_analysis.get('age_rating', 'Unknown')}")
-                    print(f"   ✅ Is Safe: {safety_analysis.get('is_safe', 'Unknown')}")
-                    print(f"   🔞 Adult Content: {safety_analysis.get('adult_content_detected', False)}")
-                    print(f"   ⚠️  Warnings: {safety_analysis.get('content_warnings', [])}")
-                    print(f"   📊 Safety Score: {safety_analysis.get('safety_score', 0):.2f}")
+                    print(f"   Age Rating: {safety_analysis.get('age_rating', 'Unknown')}")
+                    print(f"   Is Safe: {safety_analysis.get('is_safe', 'Unknown')}")
+                    print(f"   Adult Content: {safety_analysis.get('adult_content_detected', False)}")
+                    print(f"   Warnings: {safety_analysis.get('content_warnings', [])}")
+                    print(f"   Safety Score: {safety_analysis.get('safety_score', 0):.2f}")
                     
                     # Platform compliance
                     compliance = safety_analysis.get('platform_compliance', {})
                     platforms = []
                     for platform, compliant in compliance.items():
                         if compliant:
-                            platforms.append(f"✅ {platform}")
+                            platforms.append(f"PASS {platform}")
                         else:
-                            platforms.append(f"❌ {platform}")
-                    print(f"   🌐 Platform Compliance: {' | '.join(platforms)}")
+                            platforms.append(f"FAIL {platform}")
+                    print(f"   Platform Compliance: {' | '.join(platforms)}")
                     
                 except Exception as e:
-                    print(f"   ❌ Analysis error: {e}")
+                    print(f"   Analysis error: {e}")
         else:
-            print("⚠️ Claude AI not enabled. Configure CLAUDE_API_KEY to see safety analysis.")
+            print("Claude AI not enabled. Configure CLAUDE_API_KEY to see safety analysis.")
         
         # Demo 3: Fame Detection
         print("\n⭐ Demo 3: Famous Scene Detection")
@@ -170,8 +170,8 @@ async def main():
                     # Analyze fame
                     fame_analysis = await content_discovery._analyze_scene_fame(mock_clip)
                     
-                    print(f"   🌟 Fame Score: {fame_analysis.get('fame_score', 0)}/100")
-                    print(f"   🏛️  Cultural Significance: {fame_analysis.get('cultural_significance', 'unknown')}")
+                    print(f"   Fame Score: {fame_analysis.get('fame_score', 0)}/100")
+                    print(f"   Cultural Significance: {fame_analysis.get('cultural_significance', 'unknown')}")
                     print(f"   📺 Is Famous: {fame_analysis.get('is_famous_scene', False)}")
                     print(f"   💭 Memorability: {fame_analysis.get('memorability', 0)}/10")
                     
@@ -182,7 +182,7 @@ async def main():
                     print(f"   ❌ Analysis error: {e}")
         
         # Demo 4: Popularity Potential
-        print("\n🚀 Demo 4: Viral Potential Analysis")
+        print("\nDemo 4: Viral Potential Analysis")
         print("-" * 50)
         
         viral_test_cases = [
@@ -226,8 +226,8 @@ async def main():
                     
                     print(f"   🔥 Viral Potential: {popularity_analysis.get('viral_potential', 0)}/100")
                     print(f"   🎣 Hook Strength: {popularity_analysis.get('hook_strength', 0)}/10")
-                    print(f"   📤 Shareability: {popularity_analysis.get('shareability_score', 0)}/10")
-                    print(f"   📊 Trend Potential: {popularity_analysis.get('trending_potential', 'unknown')}")
+                    print(f"   Shareability: {popularity_analysis.get('shareability_score', 0)}/10")
+                    print(f"   Trend Potential: {popularity_analysis.get('trending_potential', 'unknown')}")
                     
                     factors = popularity_analysis.get('engagement_factors', [])
                     if factors:
@@ -253,25 +253,25 @@ async def main():
                 analysis = await content_discovery.analyze_clip_popularity_and_safety(clip)
                 analysis_time = time.time() - start_time
                 
-                print(f"\n📊 Complete Analysis Results (processed in {analysis_time:.2f}s):")
+                print(f"\nComplete Analysis Results (processed in {analysis_time:.2f}s):")
                 print(f"   Overall Score: {analysis.get('overall_score', 0):.2f}")
                 print(f"   Approved for Upload: {analysis.get('approved_for_upload', False)}")
                 
                 # Safety results
                 safety = analysis.get('safety_analysis', {})
-                print(f"   🛡️  Safety Score: {safety.get('safety_score', 0):.2f}")
-                print(f"   🏷️  Age Rating: {safety.get('age_rating', 'Unknown')}")
-                print(f"   ✅ Platform Safe: {safety.get('is_safe', False)}")
+                print(f"   Safety Score: {safety.get('safety_score', 0):.2f}")
+                print(f"   Age Rating: {safety.get('age_rating', 'Unknown')}")
+                print(f"   Platform Safe: {safety.get('is_safe', False)}")
                 
                 # Fame results
                 fame = analysis.get('fame_analysis', {})
-                print(f"   ⭐ Fame Score: {fame.get('fame_score', 0)}")
-                print(f"   🌟 Is Famous: {fame.get('is_famous_scene', False)}")
+                print(f"   Fame Score: {fame.get('fame_score', 0)}")
+                print(f"   Is Famous: {fame.get('is_famous_scene', False)}")
                 
                 # Popularity results
                 popularity = analysis.get('popularity_analysis', {})
-                print(f"   🚀 Viral Potential: {popularity.get('viral_potential', 0)}")
-                print(f"   🎯 Hook Strength: {popularity.get('hook_strength', 0)}")
+                print(f"   Viral Potential: {popularity.get('viral_potential', 0)}")
+                print(f"   Hook Strength: {popularity.get('hook_strength', 0)}")
                 
                 # Recommendations
                 recommendations = analysis.get('recommendations', {})
@@ -283,10 +283,10 @@ async def main():
                     print(f"   📱 Platforms: {', '.join(suggested_platforms)}")
                 
             except Exception as e:
-                print(f"   ❌ Complete analysis error: {e}")
+                print(f"   Complete analysis error: {e}")
         
         elif not claude_service.is_enabled():
-            print("⚠️ Claude AI not enabled - cannot run complete analysis")
+            print("Claude AI not enabled - cannot run complete analysis")
             print("Configure CLAUDE_API_KEY to see full demo")
         
         else:
@@ -298,16 +298,16 @@ async def main():
         print("-" * 50)
         
         capabilities = [
-            "✅ 18+ Content Detection with >90% accuracy",
-            "✅ Famous Scene Recognition from curated database", 
-            "✅ AI-powered viral potential prediction",
-            "✅ Automatic age rating classification (G/PG/PG-13/R/X)",
-            "✅ Platform compliance checking (YouTube/Instagram/TikTok)",
-            "✅ Cultural significance assessment",
-            "✅ Engagement factor analysis",
-            "✅ Content safety scoring with detailed warnings",
-            "✅ Multi-layered filtering for family-safe content",
-            "✅ Famous quote recognition in subtitles"
+            "18+ Content Detection with >90% accuracy",
+            "Famous Scene Recognition from curated database", 
+            "AI-powered viral potential prediction",
+            "Automatic age rating classification (G/PG/PG-13/R/X)",
+            "Platform compliance checking (YouTube/Instagram/TikTok)",
+            "Cultural significance assessment",
+            "Engagement factor analysis",
+            "Content safety scoring with detailed warnings",
+            "Multi-layered filtering for family-safe content",
+            "Famous quote recognition in subtitles"
         ]
         
         for capability in capabilities:
@@ -333,15 +333,15 @@ async def main():
         print("  # View famous scenes database")
         print("  curl http://localhost:8000/api/v1/content/famous-scenes")
         
-        print("\n✨ Demo completed successfully!")
+        print("\nDemo completed successfully!")
         return True
         
     except ImportError as e:
-        print(f"❌ Import error: {e}")
+        print(f"Import error: {e}")
         print("Please ensure all dependencies are installed")
         return False
     except Exception as e:
-        print(f"❌ Demo error: {e}")
+        print(f"Demo error: {e}")
         return False
     
     finally:

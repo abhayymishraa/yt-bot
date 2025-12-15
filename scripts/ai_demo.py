@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 async def main():
     """Demo the AI integration capabilities."""
-    print("🤖 Claude AI Integration Demo")
+    print("Claude AI Integration Demo")
     print("=" * 60)
     
     try:
@@ -27,7 +27,7 @@ async def main():
         movie_service = MovieService()
         db = SessionLocal()
         
-        print(f"✅ Services initialized successfully!")
+        print(f"Services initialized successfully!")
         
         # Check AI status
         print("\n🔍 AI Service Status:")
@@ -38,7 +38,7 @@ async def main():
         print(f"Model: {status.get('model', 'N/A')}")
         
         if not claude_service.is_enabled():
-            print("\n⚠️ Claude AI is not enabled. Please configure your API key in .env:")
+            print("\nClaude AI is not enabled. Please configure your API key in .env:")
             print("   CLAUDE_API_KEY=your_api_key_here")
             print("\nTo get a Claude API key:")
             print("1. Visit https://console.anthropic.com/")
@@ -46,7 +46,7 @@ async def main():
             print("3. Add it to your .env file")
             return False
         
-        print("\n🎬 Demo 1: Content Analysis")
+        print("\nDemo 1: Content Analysis")
         print("-" * 40)
         
         # Demo content analysis
@@ -65,14 +65,14 @@ async def main():
         )
         analysis_time = time.time() - analysis_start
         
-        print(f"✅ Analysis completed in {analysis_time:.2f}s")
+        print(f"Analysis completed in {analysis_time:.2f}s")
         print(f"Emotional tone: {content_analysis.get('emotional_tone', 'N/A')}")
         print(f"Engagement potential: {content_analysis.get('engagement_potential', 'N/A')}/10")
         print(f"Target audience: {content_analysis.get('target_audience', 'N/A')}")
         print(f"Content type: {content_analysis.get('content_type', 'N/A')}")
         
         # Demo category suggestion
-        print("\n📂 Demo 2: Category Suggestion")
+        print("\nDemo 2: Category Suggestion")
         print("-" * 40)
         
         category_suggestion = await claude_service.suggest_category(
@@ -87,7 +87,7 @@ async def main():
         print(f"Reasoning: {category_suggestion.get('reasoning', 'N/A')}")
         
         # Demo quality assessment
-        print("\n⭐ Demo 3: Quality Assessment")
+        print("\nDemo 3: Quality Assessment")
         print("-" * 40)
         
         quality_assessment = await claude_service.assess_content_quality(
@@ -100,7 +100,7 @@ async def main():
         print(f"Viral potential: {quality_assessment.get('viral_potential', 0)}/10")
         
         # Demo metadata generation
-        print("\n📝 Demo 4: Metadata Generation")
+        print("\nDemo 4: Metadata Generation")
         print("-" * 40)
         
         metadata = await claude_service.generate_video_metadata(
@@ -114,7 +114,7 @@ async def main():
         print(f"Tags: {', '.join(metadata.get('tags', [])[:5])}...")
         
         # Demo appropriateness check
-        print("\n🛡️ Demo 5: Content Appropriateness")
+        print("\nDemo 5: Content Appropriateness")
         print("-" * 40)
         
         appropriateness = await claude_service.check_content_appropriateness(
@@ -167,20 +167,20 @@ async def main():
             print("No clips available for real analysis demo")
         
         # Performance summary
-        print("\n📊 AI Integration Summary:")
+        print("\nAI Integration Summary:")
         print("-" * 40)
         
         capabilities = [
-            "✅ Intelligent content analysis with emotional tone detection",
-            "✅ AI-powered category suggestion with confidence scoring",
-            "✅ Quality assessment with viral potential prediction",
-            "✅ Enhanced metadata generation for better engagement",
-            "✅ Content appropriateness checking for platform compliance",
-            "✅ Scene understanding with theme extraction",
-            "✅ Target audience identification",
-            "✅ Hook potential assessment for short-form content",
-            "✅ Automatic content optimization recommendations",
-            "✅ Platform-specific metadata optimization"
+            "Intelligent content analysis with emotional tone detection",
+            "AI-powered category suggestion with confidence scoring",
+            "Quality assessment with viral potential prediction",
+            "Enhanced metadata generation for better engagement",
+            "Content appropriateness checking for platform compliance",
+            "Scene understanding with theme extraction",
+            "Target audience identification",
+            "Hook potential assessment for short-form content",
+            "Automatic content optimization recommendations",
+            "Platform-specific metadata optimization"
         ]
         
         for capability in capabilities:
@@ -200,7 +200,7 @@ async def main():
         print("  • Category Service: AI-powered categorization")
         print("  • API Endpoints: New AI analysis routes available")
         
-        print("\n🚀 API Usage Examples:")
+        print("\nAPI Usage Examples:")
         print("  # Get AI service status")
         print("  curl http://localhost:8000/api/v1/ai/status")
         print()
@@ -214,16 +214,16 @@ async def main():
         print("    -H 'Content-Type: application/json' \\")
         print("    -d '{\"clip_id\": 1, \"platform\": \"youtube\"}'")
         
-        print("\n✨ Demo completed successfully!")
+        print("\nDemo completed successfully!")
         return True
         
     except ImportError as e:
-        print(f"❌ Import error: {e}")
+        print(f"Import error: {e}")
         print("Please ensure all dependencies are installed:")
         print("  pip install anthropic")
         return False
     except Exception as e:
-        print(f"❌ Demo error: {e}")
+        print(f"Demo error: {e}")
         return False
     
     finally:

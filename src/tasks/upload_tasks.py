@@ -480,26 +480,26 @@ def generate_video_description(clip: Clip) -> str:
     
     # Add emotional context
     if emotional_tone == "dramatic":
-        description_parts.append(f"🎭 Dramatic moment: {main_description}")
+        description_parts.append(f"Dramatic moment: {main_description}")
     elif emotional_tone == "inspiring":
-        description_parts.append(f"✨ Inspiring scene: {main_description}")
+        description_parts.append(f"Inspiring scene: {main_description}")
     elif emotional_tone == "exciting":
-        description_parts.append(f"🔥 Thrilling moment: {main_description}")
+        description_parts.append(f"Thrilling moment: {main_description}")
     elif emotional_tone == "romantic":
-        description_parts.append(f"💕 Beautiful scene: {main_description}")
+        description_parts.append(f"Beautiful scene: {main_description}")
     else:
-        description_parts.append(f"🎬 {main_description}")
+        description_parts.append(f"{main_description}")
     
     # Add themes if available
     if themes:
         theme_text = ", ".join(themes[:3])  # Limit to 3 themes
-        description_parts.append(f"🎯 Themes: {theme_text}")
+        description_parts.append(f"Themes: {theme_text}")
     
     # Movie information
-    description_parts.append(f"\n🎭 From: {clip.movie.title}")
+    description_parts.append(f"\nFrom: {clip.movie.title}")
     
     if clip.movie.year:
-        description_parts.append(f"📅 Year: {clip.movie.year}")
+        description_parts.append(f"Year: {clip.movie.year}")
     
     # Enhanced category-specific content with audience targeting
     category_descriptions = {
@@ -550,15 +550,15 @@ def generate_video_description(clip: Clip) -> str:
     # Enhanced call to action based on engagement potential
     if engagement_potential >= 7:
         description_parts.extend([
-            "\n\n🔥 This clip is AMAZING! Hit that like button if you agree!",
-            "🚀 Subscribe for more incredible movie moments!",
-            "💬 What's your favorite part? Let us know in the comments!"
+            "\n\nThis clip is AMAZING! Hit that like button if you agree!",
+            "Subscribe for more incredible movie moments!",
+            "What's your favorite part? Let us know in the comments!"
         ])
     else:
         description_parts.extend([
-            "\n\n👍 Like if you enjoyed this classic movie moment!",
-            "🔔 Subscribe for more amazing film clips!",
-            "💬 Share your thoughts in the comments below!"
+            "\n\nLike if you enjoyed this classic movie moment!",
+            "Subscribe for more amazing film clips!",
+            "Share your thoughts in the comments below!"
         ])
     
     # Smart hashtags based on content
@@ -567,7 +567,7 @@ def generate_video_description(clip: Clip) -> str:
     
     # Disclaimer
     description_parts.append(
-        "\n\n📝 This content is from public domain films and is shared for educational and entertainment purposes."
+        "\n\nThis content is from public domain films and is shared for educational and entertainment purposes."
     )
     
     return '\n'.join(description_parts)

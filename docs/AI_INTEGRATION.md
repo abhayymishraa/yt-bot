@@ -1,10 +1,10 @@
 # Claude AI Integration Guide
 
-## 🤖 Overview
+## Overview
 
 The YouTube Shorts Automation Platform now features comprehensive Claude AI integration, dramatically enhancing content analysis, categorization, and metadata generation. This integration transforms rule-based processing into intelligent, context-aware automation.
 
-## 🎯 AI Enhancement Points
+## AI Enhancement Points
 
 ### 1. **Intelligent Clip Discovery**
 - **Enhanced Analysis**: Claude analyzes subtitle text and scene descriptions for deeper content understanding
@@ -86,7 +86,7 @@ def generate_ai_enhanced_metadata(clip: Clip, platform: str):
 - `POST /api/v1/ai/optimize` - Get performance optimization recommendations
 - `GET /api/v1/ai/insights` - Access AI-powered content insights
 
-## 📊 Performance Improvements
+## Performance Improvements
 
 ### Before AI Integration:
 - ⚪ Basic rule-based categorization (~60% accuracy)
@@ -118,7 +118,7 @@ AI_ANALYSIS_TIMEOUT=30
 - **claude-3-sonnet-20240229**: Balanced performance for better quality
 - **claude-3-opus-20240229**: Highest quality for premium analysis
 
-## 🚀 Usage Examples
+## Usage Examples
 
 ### Basic Content Analysis
 ```bash

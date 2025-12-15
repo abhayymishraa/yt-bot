@@ -156,6 +156,40 @@ class Upload(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
+class ProcessedScene(Base):
+    """Track processed scenes to prevent duplicate processing."""
+    
+    __tablename__ = "processed_scenes"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    movie_id = Column(Integer, ForeignKey("movies.id"), nullable=False)
+    
+    # Scene identification
+    start_time = Column(Float, nullable=False)  # Start time in seconds
+    end_time = Column(Float, nullable=False)    # End time in seconds
+    scene_hash = Column(String(64), nullable=False, index=True)  # Hash of scene content
+    
+    # AI Analysis results
+    scene_description = Column(Text, nullable=True)
+    famous_score = Column(Float, nullable=True)  # 0-100 how famous/memorable this scene is
+    viral_potential = Column(Float, nullable=True)  # 0-100 viral potential score
+    ai_analysis = Column(Text, nullable=True)  # JSON of full AI analysis
+    
+    # Processing status
+    was_processed = Column(Boolean, default=False)
+    clip_created = Column(Boolean, default=False)
+    uploaded = Column(Boolean, default=False)
+    skip_reason = Column(String(255), nullable=True)  # Why this scene was skipped
+    
+    # Timestamps
+    analyzed_at = Column(DateTime, default=datetime.utcnow)
+    processed_at = Column(DateTime, nullable=True)
+    uploaded_at = Column(DateTime, nullable=True)
+    
+    # Relationships
+    movie = relationship("Movie")
+
+
 class Configuration(Base):
     """Configuration model for storing application settings."""
     

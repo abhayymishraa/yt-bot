@@ -30,10 +30,10 @@ def main():
     structure_result = validate_project_structure()
     if structure_result['success']:
         validation_results['passed'].append("Project structure")
-        print("   ✅ Project structure is correct")
+        print("   Project structure is correct")
     else:
         validation_results['failed'].append("Project structure")
-        print("   ❌ Project structure issues found")
+        print("   Project structure issues found")
         for issue in structure_result['issues']:
             print(f"      - {issue}")
     
@@ -42,10 +42,10 @@ def main():
     deps_result = validate_dependencies()
     if deps_result['success']:
         validation_results['passed'].append("Python dependencies")
-        print("   ✅ All required dependencies are installed")
+        print("   PASS All required dependencies are installed")
     else:
         validation_results['failed'].append("Python dependencies")
-        print("   ❌ Missing dependencies found")
+        print("   FAIL Missing dependencies found")
         for dep in deps_result['missing']:
             print(f"      - {dep}")
     
@@ -54,10 +54,10 @@ def main():
     sys_deps_result = validate_system_dependencies()
     if sys_deps_result['success']:
         validation_results['passed'].append("System dependencies")
-        print("   ✅ System dependencies are available")
+        print("   PASS System dependencies are available")
     else:
         validation_results['failed'].append("System dependencies")
-        print("   ❌ Missing system dependencies")
+        print("   FAIL Missing system dependencies")
         for dep in sys_deps_result['missing']:
             print(f"      - {dep}")
     
@@ -66,10 +66,10 @@ def main():
     config_result = validate_configuration()
     if config_result['success']:
         validation_results['passed'].append("Configuration")
-        print("   ✅ Configuration is valid")
+        print("   PASS Configuration is valid")
     else:
         validation_results['warnings'].append("Configuration")
-        print("   ⚠️ Configuration warnings")
+        print("   WARN Configuration warnings")
         for warning in config_result['warnings']:
             print(f"      - {warning}")
     
@@ -78,10 +78,10 @@ def main():
     db_result = test_database()
     if db_result['success']:
         validation_results['passed'].append("Database")
-        print("   ✅ Database is working correctly")
+        print("   PASS Database is working correctly")
     else:
         validation_results['failed'].append("Database")
-        print("   ❌ Database issues found")
+        print("   FAIL Database issues found")
         print(f"      - {db_result['error']}")
     
     # Test 6: Test video processor
@@ -89,10 +89,10 @@ def main():
     video_result = test_video_processor()
     if video_result['success']:
         validation_results['passed'].append("Video processor")
-        print("   ✅ Video processor is working")
+        print("   PASS Video processor is working")
     else:
         validation_results['failed'].append("Video processor")
-        print("   ❌ Video processor issues")
+        print("   FAIL Video processor issues")
         print(f"      - {video_result['error']}")
     
     # Test 7: Test services
@@ -100,10 +100,10 @@ def main():
     services_result = test_services()
     if services_result['success']:
         validation_results['passed'].append("Core services")
-        print("   ✅ Core services are working")
+        print("   PASS Core services are working")
     else:
         validation_results['failed'].append("Core services")
-        print("   ❌ Service issues found")
+        print("   FAIL Service issues found")
         for error in services_result['errors']:
             print(f"      - {error}")
     
@@ -112,10 +112,10 @@ def main():
     docker_result = validate_docker_setup()
     if docker_result['success']:
         validation_results['passed'].append("Docker setup")
-        print("   ✅ Docker configuration is correct")
+        print("   PASS Docker configuration is correct")
     else:
         validation_results['warnings'].append("Docker setup")
-        print("   ⚠️ Docker warnings")
+        print("   WARN Docker warnings")
         for warning in docker_result['warnings']:
             print(f"      - {warning}")
     
@@ -130,9 +130,9 @@ def main():
     warning_tests = len(validation_results['warnings'])
     
     print(f"Total Tests: {total_tests}")
-    print(f"✅ Passed: {passed_tests}")
-    print(f"⚠️ Warnings: {warning_tests}")
-    print(f"❌ Failed: {failed_tests}")
+    print(f"PASS Passed: {passed_tests}")
+    print(f"WARN Warnings: {warning_tests}")
+    print(f"FAIL Failed: {failed_tests}")
     
     # Determine overall status
     if failed_tests == 0:
@@ -141,18 +141,18 @@ def main():
             status_message = "🎉 EXCELLENT - System is ready for production!"
         else:
             validation_results['overall_status'] = 'good'
-            status_message = "✨ GOOD - System is ready, minor configuration needed"
+            status_message = "GOOD - System is ready, minor configuration needed"
     elif failed_tests <= 2:
         validation_results['overall_status'] = 'needs_attention'
-        status_message = "⚠️ NEEDS ATTENTION - Some critical issues need to be resolved"
+        status_message = "WARN NEEDS ATTENTION - Some critical issues need to be resolved"
     else:
         validation_results['overall_status'] = 'not_ready'
-        status_message = "❌ NOT READY - Multiple critical issues need resolution"
+        status_message = "FAIL NOT READY - Multiple critical issues need resolution"
     
     print(f"\nOverall Status: {status_message}")
     
     # Next steps
-    print("\n📋 NEXT STEPS:")
+    print("\nNEXT STEPS:")
     if validation_results['overall_status'] in ['excellent', 'good']:
         print("1. Run: docker-compose up -d")
         print("2. Visit: http://localhost:8000")

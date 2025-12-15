@@ -2,9 +2,9 @@
 
 A lightweight, fully free, local-first platform that automatically finds, creates, and uploads short-form videos from public domain movies.
 
-## 🎯 Features
+## Features
 
-- **🤖 AI-Powered Analysis**: Claude AI integration for intelligent content analysis, categorization, and metadata generation
+- **AI-Powered Analysis**: Claude AI integration for intelligent content analysis, categorization, and metadata generation
 - **Automated Clip Discovery**: Rule-based analysis enhanced with AI for better scene understanding
 - **Smart Video Processing**: AI-informed quality scoring and content optimization
 - **YouTube Integration**: Automated uploads with AI-generated titles, descriptions, and tags
@@ -12,7 +12,7 @@ A lightweight, fully free, local-first platform that automatically finds, create
 - **Resource Optimization**: Designed for 10-50 videos/day with minimal CPU and memory usage
 - **Local-First**: Runs entirely on your machine with Docker, optional AI enhancement
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -27,7 +27,7 @@ A lightweight, fully free, local-first platform that automatically finds, create
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -101,7 +101,7 @@ docker-compose up -d
 - **API Documentation**: http://localhost:8000/docs
 - **Health Check**: http://localhost:8000/health
 
-## 🤖 AI Integration
+## AI Integration
 
 ### Claude AI Features
 
@@ -170,13 +170,13 @@ GET /api/v1/ai/insights?category=motivation&days=7
 ### Performance Impact
 
 With Claude AI integration:
-- **🎯 60-80% improvement** in content categorization accuracy
-- **📈 Better engagement** through AI-optimized metadata
-- **⚡ Faster processing** with intelligent quality pre-filtering
-- **🛡️ Reduced risks** through automated appropriateness checking
-- **📊 Data-driven optimization** with performance insights
+- **60-80% improvement** in content categorization accuracy
+- **Better engagement** through AI-optimized metadata
+- **Faster processing** with intelligent quality pre-filtering
+- **Reduced risks** through automated appropriateness checking
+- **Data-driven optimization** with performance insights
 
-## 📖 Usage Guide
+## Usage Guide
 
 ### Adding Movies to Catalog
 
@@ -206,10 +206,10 @@ The system uses a multi-stage approach to find the best content:
 - Category-specific filtering rules
 
 #### **AI-Enhanced Discovery:**
-- 🤖 **Claude AI Content Analysis**: Emotional tone, themes, engagement prediction
-- 🌟 **Famous Scene Detection**: Curated database of iconic movie moments
-- 🛡️ **18+ Content Filtering**: Rigorous safety analysis and adult content detection
-- 🚀 **Viral Potential Scoring**: AI prediction of engagement and shareability
+- **Claude AI Content Analysis**: Emotional tone, themes, engagement prediction
+- **Famous Scene Detection**: Curated database of iconic movie moments
+- **18+ Content Filtering**: Rigorous safety analysis and adult content detection
+- **Viral Potential Scoring**: AI prediction of engagement and shareability
 
 ```bash
 # Trigger enhanced discovery (popular + safe content)
@@ -253,7 +253,7 @@ curl http://localhost:8000/api/v1/stats
 docker-compose logs -f worker
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 ### Content Categories
 
@@ -294,7 +294,7 @@ Configure in `src/tasks/upload_tasks.py`:
 - Privacy settings
 - Upload scheduling
 
-## 📊 Performance Optimization
+## Performance Optimization
 
 The system is optimized for 10-50 videos per day with minimal resource usage:
 
@@ -319,7 +319,7 @@ curl -X POST http://localhost:8000/api/v1/optimization/auto
 - **Job Prioritization**: Critical jobs get priority
 - **Storage Management**: Automatic archival of old content
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -398,7 +398,7 @@ print('Jobs:', db.query(Job).count())
 "
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── src/
@@ -417,7 +417,7 @@ print('Jobs:', db.query(Job).count())
 └── docker-compose.yml      # Service orchestration
 ```
 
-## 📝 API Reference
+## API Reference
 
 ### Core Endpoints
 
@@ -451,7 +451,7 @@ print('Jobs:', db.query(Job).count())
 - `GET /api/v1/uploads` - List uploads
 - `GET /api/v1/uploads/{id}` - Get upload status
 
-## 🧪 Development
+## Development
 
 ### Running Tests
 
@@ -481,25 +481,25 @@ docker-compose exec app python scripts/load_test.py
 - **API**: REST endpoints for external interaction
 - **Utils**: Shared utilities (video processing, etc.)
 
-## 📚 Documentation
+## Documentation
 
 - **[AI Integration Guide](docs/AI_INTEGRATION.md)** - Comprehensive guide to Claude AI features
 - **[Content Discovery & Safety Guide](docs/CONTENT_DISCOVERY_GUIDE.md)** - How we find popular clips and handle 18+ content
 - **[API Reference](http://localhost:8000/docs)** - Interactive API documentation  
 - **[Configuration Guide](config.env.example)** - Environment setup reference
 
-## 📄 License
+## License
 
 This project is designed for educational purposes using public domain content. Ensure you have rights to any content you process.
 
-## 🆘 Support
+## Support
 
 1. Check logs: `docker-compose logs`
 2. Review API docs: http://localhost:8000/docs
 3. Monitor resources: http://localhost:8000/api/v1/stats
 4. Check system health: http://localhost:8000/health
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - [ ] Instagram Reels support
 - [ ] TikTok integration
@@ -511,4 +511,4 @@ This project is designed for educational purposes using public domain content. E
 
 ---
 
-**Happy video creation! 🎬**
+**Happy video creation!**

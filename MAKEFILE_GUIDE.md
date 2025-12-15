@@ -2,7 +2,7 @@
 
 This guide shows you how to use the comprehensive Makefile for the YouTube Bot project.
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # First time setup
@@ -73,7 +73,7 @@ make clean             # Clean temporary files
 make backup            # Create complete backup
 ```
 
-## 🎯 Common Workflows
+## Common Workflows
 
 ### First Time Setup
 ```bash

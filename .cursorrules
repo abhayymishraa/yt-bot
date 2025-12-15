@@ -1,0 +1,184 @@
+# YouTube Shorts Automation Platform - Cursor Rules
+
+## Project Overview
+Local-first YouTube Shorts automation platform with Claude AI integration for content discovery, processing, and upload. Built with FastAPI, Celery, Docker, and SQLite.
+
+## Architecture
+```
+src/
+├── main.py                 # FastAPI application entry point
+├── core/                   # Core configuration and database
+│   ├── config.py          # Settings and environment variables
+│   ├── database.py        # SQLAlchemy models and session management
+│   └── celery_app.py      # Celery configuration and task routing
+├── api/                    # REST API layer
+│   ├── routes.py          # API endpoints and request handling
+│   └── schemas.py         # Pydantic request/response models
+├── services/               # Business logic layer
+│   ├── claude_service.py  # Claude AI integration
+│   ├── content_discovery_service.py # Popular/famous clip discovery
+│   ├── movie_service.py   # Movie catalog management
+│   ├── job_service.py     # Job queue management
+│   ├── category_service.py # Content categorization
+│   └── optimization_service.py # Performance optimization
+├── tasks/                  # Celery async tasks
+│   ├── discovery_tasks.py # Clip discovery and analysis
+│   ├── processing_tasks.py # Video processing pipeline
+│   └── upload_tasks.py    # Platform upload automation
+└── utils/                  # Utilities and processors
+    ├── video_processor.py # FFmpeg wrapper for video operations
+    └── public_domain.py   # Public domain content sources
+```
+
+## Core Components
+
+### Database Models (src/core/database.py)
+- Movie: Public domain movie metadata
+- Clip: Discovered video clips with analysis data
+- Job: Async task management
+- Upload: Platform upload tracking
+- Configuration: System settings
+
+### Services Layer
+- ClaudeService: AI content analysis and metadata generation
+- ContentDiscoveryService: Popular/famous scene detection with safety filtering
+- MovieService: Movie catalog and metadata management
+- JobService: Async job queue management
+- CategoryService: Content categorization with configurable rules
+- OptimizationService: Performance monitoring and resource optimization
+
+### Task Processing
+- DiscoveryTasks: Clip discovery with AI enhancement and safety filtering
+- ProcessingTasks: Video processing pipeline (extract, crop, compress)
+- UploadTasks: Automated uploads with AI-generated metadata
+
+## Development Standards
+
+### Code Style
+- Use Python type hints consistently
+- Follow PEP 8 naming conventions
+- Add docstrings to all functions and classes
+- Use async/await for I/O operations
+- Handle exceptions gracefully with proper error messages
+
+### AI Integration Guidelines
+- All AI responses must be parsed and validated
+- Implement fallbacks when AI services are unavailable
+- Use structured prompts for consistent AI responses
+- Cache AI results when appropriate
+- Monitor AI usage and implement rate limiting
+
+### Database Patterns
+- Use SQLAlchemy ORM with proper relationships
+- Implement proper session management
+- Use transactions for data consistency
+- Add indexes for frequently queried fields
+- Handle database migrations with Alembic
+
+### API Design
+- Use FastAPI with Pydantic models for validation
+- Implement proper HTTP status codes
+- Add comprehensive error handling
+- Use dependency injection for database sessions
+- Document all endpoints with OpenAPI
+
+### Task Processing
+- Use Celery for async job processing
+- Implement proper retry logic with exponential backoff
+- Add progress tracking for long-running tasks
+- Use appropriate queue priorities
+- Handle task failures gracefully
+
+### Content Safety
+- Strict 18+ content filtering using multiple detection layers
+- Age rating classification (G/PG/PG-13 only - reject R/X)
+- Platform compliance verification
+- Content warning generation
+- Safety score thresholds enforcement
+
+## Environment Configuration
+- DATABASE_URL: SQLite database path
+- REDIS_URL: Redis connection for Celery
+- CLAUDE_API_KEY: Claude AI API key
+- YOUTUBE_API_KEY: YouTube Data API credentials
+- ENABLE_AI_ANALYSIS: Toggle AI features
+- MAX_CONCURRENT_JOBS: Resource management
+
+## Key Features
+- Multi-stage content discovery with AI enhancement
+- Famous scene detection from curated database
+- Comprehensive 18+ content filtering
+- AI-powered metadata generation
+- Automated video processing pipeline
+- Platform-specific upload optimization
+- Resource monitoring and optimization
+- Category-based content rules
+
+## File Naming Conventions
+- Services: {purpose}_service.py
+- Tasks: {purpose}_tasks.py
+- Models: Define in database.py
+- Schemas: Define in api/schemas.py
+- Utils: {purpose}_processor.py or {purpose}.py
+
+## Import Structure
+```python
+# Standard library imports
+import os
+import json
+from typing import List, Dict, Optional
+
+# Third-party imports
+from fastapi import FastAPI, HTTPException
+from sqlalchemy.orm import Session
+from celery import Celery
+
+# Local imports
+from src.core.config import settings
+from src.core.database import SessionLocal
+from src.services.claude_service import ClaudeService
+```
+
+## Documentation Requirements
+- Update README.md for new features
+
+
+
+
+## Content Guidelines
+- NO EMOJIS in code, comments, API responses, or documentation
+- Use clear, descriptive text instead of symbols
+- Professional tone in all user-facing content
+- Consistent terminology throughout the codebase
+
+## AI Response Format
+All AI responses must be:
+- Emoji-free
+- Structured JSON when possible
+- Validated and parsed
+- Include confidence scores
+- Have fallback values
+
+## Error Handling
+- Use specific exception types
+- Include context in error messages
+- Log errors with appropriate levels
+- Return user-friendly error responses
+- Implement circuit breakers for external services
+
+## Performance Considerations
+- Optimize database queries
+- Implement caching where appropriate
+- Monitor memory usage in video processing
+- Use async operations for I/O
+- Implement proper connection pooling
+
+When suggesting changes or new features:
+1. Follow the established architecture patterns
+3. Consider backwards compatibility
+4. Add appropriate tests
+5. Ensure emoji-free implementation
+6. Validate AI integration points
+7. Check content safety compliance
+8. dont make md file for every prompt 
+

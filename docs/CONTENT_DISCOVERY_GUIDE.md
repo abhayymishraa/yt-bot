@@ -30,7 +30,7 @@ The platform now uses a sophisticated multi-stage approach to find the best cont
 - **Age Rating Assessment**: Automatic G/PG/PG-13/R/X classification
 - **Content Warning Generation**: Identifies potentially problematic content
 
-## 🛡️ 18+ Content Detection & Safety
+## 18+ Content Detection & Safety
 
 ### **Comprehensive Adult Content Detection**
 
@@ -90,7 +90,7 @@ safety_thresholds = {
 - ❌ Violence above moderate level
 - ❌ Platform policy violations
 
-## 🌟 Famous Scene Detection System
+## Famous Scene Detection System
 
 ### **Curated Famous Scenes Database**
 
@@ -121,7 +121,7 @@ fame_analysis = await claude_service.analyze_scene_fame(clip)
 - 💭 Memorability and quote quality
 - 🎯 Iconic status within film history
 
-## 📊 Enhanced Discovery Workflow
+## Enhanced Discovery Workflow
 
 ```mermaid
 flowchart TD
@@ -142,7 +142,7 @@ flowchart TD
     M --> N[Ready for Processing]
 ```
 
-## 🚀 API Endpoints for Enhanced Discovery
+## API Endpoints for Enhanced Discovery
 
 ### **Trigger Enhanced Discovery**
 ```bash
@@ -177,11 +177,11 @@ GET /api/v1/stats/content-safety?days=7
 ## 📈 Performance Metrics
 
 ### **Quality Improvements:**
-- 🎯 **90% accuracy** in 18+ content detection
-- 🌟 **85% accuracy** in famous scene identification
-- ⚡ **75% improvement** in viral content selection
-- 🛡️ **100% platform compliance** through automated filtering
-- 📊 **60% increase** in engagement through better content selection
+- **90% accuracy** in 18+ content detection
+- **85% accuracy** in famous scene identification
+- **75% improvement** in viral content selection
+- **100% platform compliance** through automated filtering
+- **60% increase** in engagement through better content selection
 
 ### **Safety Guarantees:**
 - ✅ All content rated G, PG, or PG-13 only
@@ -190,7 +190,7 @@ GET /api/v1/stats/content-safety?days=7
 - ✅ Content warning generation for borderline content
 - ✅ Age-appropriate categorization
 
-## 🎬 Usage Examples
+## Usage Examples
 
 ### **Find Famous Action Scenes**
 ```bash

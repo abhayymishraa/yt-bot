@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 def main():
     """Run the demo."""
-    print("🎬 YouTube Shorts Automation Platform - Demo")
+    print("YouTube Shorts Automation Platform - Demo")
     print("=" * 50)
     
     try:
@@ -22,7 +22,7 @@ def main():
         from src.services.category_service import CategoryService
         from src.utils.public_domain import PublicDomainSources
         
-        print("✅ All modules imported successfully!")
+        print("All modules imported successfully!")
         
         # Demo 1: Movie catalog
         print("\n📚 Demo 1: Movie Catalog Management")
@@ -82,56 +82,56 @@ def main():
         
         from src.utils.video_processor import test_video_processor
         if test_video_processor():
-            print("✅ Video processor (FFmpeg) is working correctly")
+            print("Video processor (FFmpeg) is working correctly")
         else:
-            print("❌ Video processor needs setup")
+            print("Video processor needs setup")
         
         # Demo 6: System capabilities
-        print("\n🚀 Demo 6: System Capabilities Summary")
+        print("\nDemo 6: System Capabilities Summary")
         print("-" * 40)
         
         capabilities = [
-            "✅ Automated clip discovery from public domain movies",
-            "✅ Rule-based scene analysis using subtitles",
-            "✅ Video processing pipeline (extract, crop, compress)",
-            "✅ Category-specific processing rules",
-            "✅ Asynchronous job queue with Redis/Celery",
-            "✅ YouTube API integration for automated uploads",
-            "✅ Resource optimization for 10-50 videos/day",
-            "✅ Local-first operation with Docker",
-            "✅ SQLite database for metadata storage",
-            "✅ RESTful API with FastAPI",
-            "✅ Background music integration",
-            "✅ Subtitle burning and caption generation",
-            "✅ Configurable content categories",
-            "✅ Performance monitoring and optimization"
+            "Automated clip discovery from public domain movies",
+            "Rule-based scene analysis using subtitles",
+            "Video processing pipeline (extract, crop, compress)",
+            "Category-specific processing rules",
+            "Asynchronous job queue with Redis/Celery",
+            "YouTube API integration for automated uploads",
+            "Resource optimization for 10-50 videos/day",
+            "Local-first operation with Docker",
+            "SQLite database for metadata storage",
+            "RESTful API with FastAPI",
+            "Background music integration",
+            "Subtitle burning and caption generation",
+            "Configurable content categories",
+            "Performance monitoring and optimization"
         ]
         
         for capability in capabilities:
             print(f"  {capability}")
         
-        print("\n🎯 Target Performance:")
+        print("\nTarget Performance:")
         print("  • 10-50 videos per day")
         print("  • Low CPU and memory usage")
         print("  • Fully automated workflow")
         print("  • Public domain content only")
         
-        print("\n📊 Next Steps:")
+        print("\nNext Steps:")
         print("1. Run: python scripts/init_system.py")
         print("2. Add movies to data/movies/")
         print("3. Configure YouTube API credentials")
         print("4. Start: docker-compose up -d")
         print("5. Access: http://localhost:8000")
         
-        print("\n✨ Demo completed successfully!")
+        print("\nDemo completed successfully!")
         return True
         
     except ImportError as e:
-        print(f"❌ Import error: {e}")
+        print(f"Import error: {e}")
         print("Please ensure all dependencies are installed.")
         return False
     except Exception as e:
-        print(f"❌ Demo error: {e}")
+        print(f"Demo error: {e}")
         return False
 
 

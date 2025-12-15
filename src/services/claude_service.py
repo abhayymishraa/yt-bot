@@ -522,3 +522,81 @@ Focus on actionable insights that can improve engagement, reach, and conversion 
             "max_tokens": settings.CLAUDE_MAX_TOKENS if self.enabled else None,
             "timeout": settings.AI_ANALYSIS_TIMEOUT if self.enabled else None
         }
+    
+    async def analyze_scene_content(self, prompt: str) -> dict:
+        """
+        Analyze scene content using AI for autonomous processing.
+        
+        Args:
+            prompt: The scene analysis prompt
+            
+        Returns:
+            Dict containing scene analysis results
+        """
+        try:
+            logger.info("🤖 Analyzing scene content with AI")
+            
+            if not self.enabled:
+                return {
+                    "famous_score": 50,
+                    "viral_potential": 50,
+                    "description": "AI analysis not available",
+                    "worth_making": True,
+                    "target_audience": "general",
+                    "reasoning": "AI service disabled",
+                    "suggested_title": "Classic Movie Scene",
+                    "hashtags": ["classic", "movie"]
+                }
+            
+            response = await self.client.messages.create(
+                model=self.model,
+                max_tokens=2000,
+                system="""You are an expert film analyst and viral content creator. 
+                You analyze movie scenes to determine their viral potential and memorability.
+                Always respond with valid JSON format as requested.""",
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ]
+            )
+            
+            content = response.content[0].text.strip()
+            
+            # Parse JSON response
+            try:
+                analysis = json.loads(content)
+                return analysis
+            except json.JSONDecodeError:
+                # Try to extract JSON from the response
+                import re
+                json_match = re.search(r'\{.*\}', content, re.DOTALL)
+                if json_match:
+                    analysis = json.loads(json_match.group())
+                    return analysis
+                else:
+                    # Return default analysis if JSON parsing fails
+                    return {
+                        "famous_score": 50,
+                        "viral_potential": 50,
+                        "description": "Scene analysis unavailable",
+                        "worth_making": False,
+                        "target_audience": "general",
+                        "reasoning": "Could not parse AI response",
+                        "suggested_title": "Classic Movie Scene",
+                        "hashtags": ["classic", "movie"]
+                    }
+                    
+        except Exception as e:
+            logger.error(f"Error in scene content analysis: {e}")
+            return {
+                "famous_score": 0,
+                "viral_potential": 0,
+                "description": f"Analysis failed: {e}",
+                "worth_making": False,
+                "target_audience": "general",
+                "reasoning": "AI analysis error",
+                "suggested_title": "Classic Movie Scene",
+                "hashtags": ["classic", "movie"]
+            }
